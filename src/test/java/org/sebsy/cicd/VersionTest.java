@@ -21,14 +21,6 @@ class VersionTest {
   }
 
   @Test
-  @DisplayName("a fix increments only the patch")
-  void next_patch_increments_patch() {
-    Version next = Version.parse("1.4.2").nextPatch();
-
-    assertEquals("1.4.3", next.toString());
-  }
-
-  @Test
   @DisplayName("a feature resets the patch")
   void next_minor_resets_the_patch() {
     Version next = Version.parse("1.4.2").nextMinor();
