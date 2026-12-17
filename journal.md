@@ -44,4 +44,10 @@ we do have an error in the maven verify that do not support version 25.
 [WARNING] Rule violated for class org.sebsy.cicd.Version: instructions covered ratio is 0.75, but expected minimum is 0.80
 ```
 
+[ERROR] Low: Comparison of String objects using == or != in org.sebsy.cicd.App.health(HttpExchange) [org.sebsy.cicd.App] At App.java:[line 38] ES_COMPARING_STRINGS_WITH_EQ
+
+https://github.com/SleepyQuentin/demo-cicd-soichet/actions/runs/50056063084/job/154314468479?pr=4
+
+en Java, == compare les références mémoire de deux String au lieu de leur contenu,
+      qu'il faut comparer avec .equals() / .equalsIgnoreCase()).
 
