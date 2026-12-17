@@ -18,7 +18,7 @@ Cache restored from key: setup-java-Linux-x64-maven-d487742443d557c93d7fb93a8048
 
 au 1er run le cache Maven est vide donc Maven télécharge toutes les dépendances depuis Maven Central (et les met en cache en fin de job), tandis qu'au 2ᵉ run le cache est restauré directement ce qui évite les téléchargements.
 
-si on mets uniquement 25 dans la matrice le build 21 va dire qu'il ne supporte pas la version 25
+si on mets 25 dans la version de maven le build 21 va dire qu'il ne supporte pas la version 25
 
 [ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.15.0:compile (default-compile) on project demo-cicd: Fatal error compiling: error: release version 25 not supported -> [Help 1]
 
