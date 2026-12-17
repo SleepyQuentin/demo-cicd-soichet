@@ -44,10 +44,27 @@ we do have an error in the maven verify that do not support version 25.
 [WARNING] Rule violated for class org.sebsy.cicd.Version: instructions covered ratio is 0.75, but expected minimum is 0.80
 ```
 
+### Étape 12 — Diagnostic SpotBugs
+
+```
 [ERROR] Low: Comparison of String objects using == or != in org.sebsy.cicd.App.health(HttpExchange) [org.sebsy.cicd.App] At App.java:[line 38] ES_COMPARING_STRINGS_WITH_EQ
+```
 
-https://github.com/SleepyQuentin/demo-cicd-soichet/actions/runs/50056063084/job/154314468479?pr=4
+- Run rouge : https://github.com/SleepyQuentin/demo-cicd-soichet/actions/runs/50056063084/job/154314468479?pr=4
+- Diagnostic : en Java, `==` compare les références mémoire de deux `String` au lieu de leur contenu, qu'il faut comparer avec `.equals()` / `.equalsIgnoreCase()`.
 
-en Java, == compare les références mémoire de deux String au lieu de leur contenu,
-      qu'il faut comparer avec .equals() / .equalsIgnoreCase()).
+### Étape 18 — Blocage par le ruleset (hors compte)
+
+- PR #7 (`test/coverage-blocked`, run https://github.com/SleepyQuentin/demo-cicd-soichet/actions/runs/50098294312) :
+```
+[WARNING] Rule violated for class org.sebsy.cicd.Version: instructions covered ratio is 0.75, but expected minimum is 0.80
+[ERROR] Failed to execute goal org.jacoco:jacoco-maven-plugin:0.8.15:check (check) on project demo-cicd: Coverage checks have not been met. See log for details. -> [Help 1]
+```
+- Zone de fusion de la PR :
+```
+All checks have failed — 2 failing checks
+  CI / build (21) (pull_request) Required
+  CI / build (25) (pull_request) Required
+Merging is blocked — Merging can be performed automatically once the requested changes are addressed.
+```
 
