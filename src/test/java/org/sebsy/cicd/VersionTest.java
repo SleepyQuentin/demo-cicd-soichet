@@ -21,11 +21,27 @@ class VersionTest {
   }
 
   @Test
+  @DisplayName("a fix increments only the patch")
+  void next_patch_increments_patch() {
+    Version next = Version.parse("1.4.2").nextPatch();
+
+    assertEquals("1.4.3", next.toString());
+  }
+
+  @Test
   @DisplayName("a feature resets the patch")
   void next_minor_resets_the_patch() {
     Version next = Version.parse("1.4.2").nextMinor();
 
     assertEquals("1.5.0", next.toString());
+  }
+
+  @Test
+  @DisplayName("a breaking change resets minor and patch")
+  void next_major_resets_minor_and_patch() {
+    Version next = Version.parse("1.4.2").nextMajor();
+
+    assertEquals("2.0.0", next.toString());
   }
 
   @Test
@@ -38,5 +54,21 @@ class VersionTest {
   @DisplayName("a malformed version is rejected, never guessed")
   void parse_rejects_garbage() {
     assertThrows(IllegalArgumentException.class, () -> Version.parse("1.4"));
+  }
+
+  @Test
+  @DisplayName("parse accepts the lower bound 0.0.0")
+  void parse_accepts_zero_version() {
+    Version version = Version.parse("0.0.0");
+
+    assertEquals(0, version.major());
+    assertEquals(0, version.minor());
+    assertEquals(0, version.patch());
+  }
+
+  @Test
+  @DisplayName("a higher major version wins regardless of minor and patch")
+  void compare_prioritizes_major_over_minor_and_patch() {
+    assertTrue(Version.parse("2.0.0").compareTo(Version.parse("1.99.99")) > 0);
   }
 }

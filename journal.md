@@ -33,3 +33,15 @@ we do have an error in the maven verify that do not support version 25.
 - Constat (run [50014213041](https://github.com/SleepyQuentin/demo-cicd-soichet/actions/runs/50014213041)) : prédiction confirmée — le job est vert avec 0 artifact, et l'étape d'upload affiche :
   `Warning: No files were found with the provided path: target/inexistant/*.jar. No artifacts will be uploaded.`
 
+## TP 08
+
+### Étape 7 — Seuil JaCoCo (80 % sur `Version`)
+
+- Prédiction : le build va échouer, en pensant que `nextMinor()` n'est pas utilisée.
+- Écart : le build échoue bien (75 % < 80 %), mais `nextMinor()` est à 100 % — la méthode jamais appelée est `nextPatch()` (0 %), avec aussi des branches non couvertes dans le constructeur (négatifs), `parse` (`NumberFormatException`) et `compareTo` (`patch`).
+
+```
+[WARNING] Rule violated for class org.sebsy.cicd.Version: instructions covered ratio is 0.75, but expected minimum is 0.80
+```
+
+
