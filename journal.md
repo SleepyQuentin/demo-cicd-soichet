@@ -17,3 +17,6 @@ Cache restored from key: setup-java-Linux-x64-maven-d487742443d557c93d7fb93a8048
 
 
 au 1er run le cache Maven est vide donc Maven télécharge toutes les dépendances depuis Maven Central (et les met en cache en fin de job), tandis qu'au 2ᵉ run le cache est restauré directement ce qui évite les téléchargements.
+
+si on mets uniquement 25 dans la matrice le build 21 va dire qu'il ne supporte pas la version 25
+
