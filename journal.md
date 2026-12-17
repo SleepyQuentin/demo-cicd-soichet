@@ -20,3 +20,6 @@ au 1er run le cache Maven est vide donc Maven télécharge toutes les dépendanc
 
 si on mets uniquement 25 dans la matrice le build 21 va dire qu'il ne supporte pas la version 25
 
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.15.0:compile (default-compile) on project demo-cicd: Fatal error compiling: error: release version 25 not supported -> [Help 1]
+
+we do have an error in the maven verify that do not support version 25.
