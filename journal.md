@@ -30,3 +30,6 @@ we do have an error in the maven verify that do not support version 25.
 ### Étape 10 — Upload sans `if-no-files-found: error`
 
 - Prédiction : sans `if-no-files-found: error` et avec un chemin inexistant, le job passera quand même au **vert** (warning par défaut) et le run ne contiendra **aucun artifact**.
+- Constat (run [50014213041](https://github.com/SleepyQuentin/demo-cicd-soichet/actions/runs/50014213041)) : prédiction confirmée — le job est vert avec 0 artifact, et l'étape d'upload affiche :
+  `Warning: No files were found with the provided path: target/inexistant/*.jar. No artifacts will be uploaded.`
+
